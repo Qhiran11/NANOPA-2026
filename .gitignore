@@ -1,0 +1,165 @@
+# =============================================================================
+# NANOPA (KRAI 2026) - UKM Robotech Tadulako
+# Global .gitignore (Python, ML/CNN, STM32CubeIDE, Arduino, KiCad/DipTrace, IDE)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. OS & System Files
+# -----------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# -----------------------------------------------------------------------------
+# 2. IDE, Editor & Sensitive Local Configs (SSH/SFTP Credentials)
+# -----------------------------------------------------------------------------
+# PENTING: Folder .vscode memuat sftp.json (kredensial Jetson) & path lokal
+.vscode/
+.theia/
+.idea/
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# File konfigurasi kredensial & environment lokal
+.env
+.env.*
+!.env.example
+**/sftp.json
+
+# -----------------------------------------------------------------------------
+# 3. Python, Virtual Environments & Temporary Runner Files
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+.python-version
+
+# VS Code Code Runner & file uji sementara
+**/tempCodeRunnerFile.py
+Program_Utama_KRAI/python/test.txt
+Program_Utama_KRAI/python/Unpacking git*.txt
+Program_Utama_KRAI/python/temp_qr.png
+*.log
+*.tmp
+
+# -----------------------------------------------------------------------------
+# 4. Machine Learning / Computer Vision (Dataset Augmentasi & Model Weights)
+# -----------------------------------------------------------------------------
+# Abaikan 1.500+ gambar hasil augmentasi otomatis (dapat diregenerasi via Python/tes1.py)
+# Gambar master asli per kelas tetap dipertahankan di Git
+Python/Data sheet/**/aug_*.png
+Python/Data sheet/**/aug_*.jpg
+Python/Data sheet/**/aug_*.jpeg
+
+# Bobot model terlatih berukuran besar (reproducible via Python/3_training_cnn.py)
+# Gunakan Git LFS atau GitHub Releases untuk distribusi file model .keras/.tflite
+*.keras
+*.h5
+*.hdf5
+*.tflite
+*.onnx
+*.pt
+*.pth
+*.pb
+
+# -----------------------------------------------------------------------------
+# 5. STM32CubeIDE, ARM GCC & Embedded Firmware Build Artifacts
+# -----------------------------------------------------------------------------
+STM32/**/Debug/
+STM32/**/Release/
+Debug/
+Release/
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+*.axf
+*.out
+*.srec
+objects.list
+objects.mk
+sources.mk
+subdir.mk
+
+# Pengaturan lokal & launch debugger STM32CubeIDE
+STM32/**/.settings/
+*.launch
+
+# Build artifacts Arduino IDE / Arduino CLI
+*.ino.elf
+*.ino.hex
+*.ino.bin
+*.ino.with_bootloader.hex
+
+# -----------------------------------------------------------------------------
+# 6. Elektronika & Desain PCB (KiCad, DipTrace, SKiDL)
+# -----------------------------------------------------------------------------
+# KiCad backups, cache, & state lokal
+**/*-backups/
+**/fp-info-cache
+*.kicad_prl
+*.lck
+~*.lck
+*.bak
+*.bck
+_autosave-*
+*-cache.lib
+*.kicad_pcb-bak
+*.kicad_sch-bak
+
+# Output netlist/ERC otomatis dari SKiDL (Elektronika/tes deign pcb 1/design1.py)
+*.net
+*.erc
+
+# -----------------------------------------------------------------------------
+# 7. File Media Mentah, Manual Referensi Besar & Lock File Office
+# -----------------------------------------------------------------------------
+# Video mentah uji coba berukuran besar (gunakan cloud/YouTube/GitHub Releases)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# Manual referensi pihak ketiga berukuran sangat besar (>45 MB)
+sony_playstation3_service_manual.pdf
+20250821143202_1197239195 (1).pdf
+
+# Lock file sementara Microsoft Office (Word, PowerPoint, Excel)
+~$*.docx
+~$*.pptx
+~$*.xlsx
+~$*.doc
+~$*.ppt
+~$*.xls

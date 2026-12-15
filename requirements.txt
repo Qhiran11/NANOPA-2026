@@ -1,0 +1,34 @@
+# =============================================================================
+# NANOPA (KRAI 2026) - Python Dependencies
+# =============================================================================
+# Catatan: Beberapa pustaka bersifat spesifik lingkungan (Jetson vs Laptop).
+# Instalasi standar (PC/Laptop Pengembangan & Monitoring):
+#   pip install -r requirements.txt
+# =============================================================================
+
+# --- Komunikasi Serial & Inti Robot ---
+pyserial>=3.5
+numpy>=1.24.0
+
+# --- Computer Vision, Kamera & QR Code Detection ---
+opencv-python>=4.8.0
+imutils>=0.5.4
+pyzbar>=0.1.9
+Pillow>=10.0.0
+
+# --- Dashboard Telemetri & Kontrol Manual (Laptop Operator) ---
+PyQt6>=6.6.0
+customtkinter>=5.2.0
+pygame>=2.5.0
+
+# --- Utilitas Generator QR Code ---
+qrcode>=7.4.2
+fpdf>=1.7.2
+
+# --- Deep Learning / Klasifikasi Simbol KFS (CNN MobileNetV3Small) ---
+# Catatan: Di NVIDIA Jetson, gunakan paket TensorFlow/TFLite resmi NVIDIA JetPack
+tensorflow>=2.15.0
+
+# --- Opsional: Perangkat Keras Khusus (Uncomment sesuai kebutuhan) ---
+# Jetson.GPIO>=2.1.6        # Hanya untuk NVIDIA Jetson (InputTombol.py)
+# skidl>=2.0.0              # Hanya untuk skrip desain netlist KiCad (Elektronika/tes deign pcb 1/design1.py)

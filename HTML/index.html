@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontes Robot ABU Indonesia</title>
+    <style>
+        /* CSS untuk Tata Letak dan Desain */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #222;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            font-size: 2.5em;
+            font-weight: bold;
+            background: #111;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            z-index: 20;
+        }
+
+        .main {
+            display: flex;
+            flex: 1;
+        }
+
+        .team {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .red {
+            background-color: #d32f2f;
+        }
+
+        .blue {
+            background-color: #1976d2;
+        }
+
+        /* Panel Tengah untuk Waktu */
+        .center-panel {
+            width: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #f5f5f5;
+            border-left: 8px solid #111;
+            border-right: 8px solid #111;
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .timer-box {
+            margin: 20px 0;
+            text-align: center;
+            width: 100%;
+        }
+
+        .timer-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .time {
+            font-size: 5em;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            background: #000;
+            color: #0f0;
+            padding: 10px 30px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            border: 3px solid #333;
+        }
+
+        .controls button {
+            padding: 12px 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0 5px;
+            border: none;
+            border-radius: 5px;
+            background: #444;
+            color: white;
+            transition: 0.2s;
+        }
+
+        .controls button:hover {
+            background: #666;
+        }
+
+        .controls button.active {
+            background: #ff9800;
+            color: #000;
+        }
+
+        .controls button.reset:hover {
+            background: #d32f2f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">Kontes Robot ABU Indonesia</div>
+
+    <div class="main">
+        <div class="team red">TIM MERAH</div>
+
+        <div class="center-panel">
+
+            <div class="timer-box">
+                <div class="timer-title">Waktu Persiapan</div>
+                <div class="time" id="time-persiapan">01:00</div>
+                <div class="controls">
+                    <button id="btn-persiapan" onclick="toggleTimer('persiapan', 60)">Play / Pause</button>
+                    <button class="reset" onclick="resetTimer('persiapan', 60)">Reset</button>
+                </div>
+            </div>
+
+            <hr style="width: 80%; border: 1px solid #ccc; margin: 10px 0;">
+
+            <div class="timer-box">
+                <div class="timer-title">Waktu Permainan</div>
+                <div class="time" id="time-permainan">03:00</div>
+                <div class="controls">
+                    <button id="btn-permainan" onclick="toggleTimer('permainan', 180)">Play / Pause</button>
+                    <button class="reset" onclick="resetTimer('permainan', 180)">Reset</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="team blue">TIM BIRU</div>
+    </div>
+
+    <script>
+        // Objek untuk menyimpan status masing-masing timer
+        const timers = {
+            persiapan: { timeLeft: 60, intervalId: null, isRunning: false },
+            permainan: { timeLeft: 180, intervalId: null, isRunning: false }
+        };
+
+        // Fungsi format detik ke MM:SS
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const s = (seconds % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        // Fungsi memperbarui teks di layar
+        function updateDisplay(type) {
+            document.getElementById(`time-${type}`).textContent = formatTime(timers[type].timeLeft);
+        }
+
+        // Fungsi Play / Pause
+        function toggleTimer(type, defaultTime) {
+            const timer = timers[type];
+            const btn = document.getElementById(`btn-${type}`);
+
+            if (timer.isRunning) {
+                // Jika sedang jalan, maka Pause
+                clearInterval(timer.intervalId);
+                timer.isRunning = false;
+                btn.classList.remove('active');
+            } else {
+                // Jika sedang berhenti, maka Play
+                timer.isRunning = true;
+                btn.classList.add('active');
+
+                timer.intervalId = setInterval(() => {
+                    if (timer.timeLeft > 0) {
+                        timer.timeLeft--;
+                        updateDisplay(type);
+                    } else {
+                        // Waktu Habis
+                        clearInterval(timer.intervalId);
+                        timer.isRunning = false;
+                        btn.classList.remove('active');
+                        // Kamu bisa menambahkan kode untuk memutar suara alarm disini
+                    }
+                }, 1000);
+            }
+        }
+
+        // Fungsi mengembalikan waktu ke awal
+        function resetTimer(type, defaultTime) {
+            const timer = timers[type];
+            clearInterval(timer.intervalId);
+            timer.isRunning = false;
+            timer.timeLeft = defaultTime;
+            updateDisplay(type);
+            document.getElementById(`btn-${type}`).classList.remove('active');
+        }
+    </script>
+</body>
+
+</html>

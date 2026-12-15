@@ -1,0 +1,45 @@
+# Normalisasi akhir baris (line endings) lintas Windows (Dev PC) & Linux (NVIDIA Jetson)
+* text=auto eol=lf
+
+# Kode sumber selalu gunakan LF agar aman dijalankan di Jetson Linux
+*.py text eol=lf
+*.sh text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.ino text eol=lf
+*.s text eol=lf
+*.ld text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.svg text eol=lf
+
+# Script Windows
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# File biner (jangan ubah line endings)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.dip binary
+*.eli binary
+*.snap binary
+*.zip binary
+*.keras binary
+*.h5 binary
+*.tflite binary
+*.mp4 binary
