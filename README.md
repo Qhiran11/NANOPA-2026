@@ -5,7 +5,7 @@
     <strong>Repositori Sistem Robotika Terintegrasi (Robot 1 &amp; Robot 2) untuk Kontes Robot ABU Indonesia (KRAI) 2026</strong><br/>
     Divisi NANOPA · UKM Robotech Tadulako · Universitas Tadulako
   </p>
-
+<!-- asasasa -->
   <p>
     <img src="https://img.shields.io/badge/Kompetisi-KRAI%202026-red?style=flat-square" alt="KRAI 2026" />
     <img src="https://img.shields.io/badge/Platform-Jetson%20%7C%20STM32F4%20%7C%20ESP32%20%7C%20Arduino-blue?style=flat-square" alt="Hardware Stack" />
@@ -320,5 +320,6 @@ Parameter kecepatan, batas PWM, sudut target, arena (`"merah"` / `"biru"`), titi
 <div align="center">
   <sub>Dikembangkan dengan dedikasi oleh <strong>Tim NANOPA — UKM Robotech Tadulako, Universitas Tadulako</strong> · KRAI 2026</sub>
 </div>
-#   N A N O P A - 2 0 2 6  
+#   N A N O P A - 2 0 2 6 
+ 
  
